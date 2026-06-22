@@ -1,0 +1,17 @@
+# cargo-audit configuration — see https://github.com/rustsec/rustsec/tree/main/cargo-audit
+#
+# RUSTSEC-2023-0071 — `rsa` "Marvin Attack" timing side-channel.
+#
+# Why this is ignored (and why it is safe to do so):
+#   * `rsa` is NEVER compiled into WalletLens. It is a phantom Cargo.lock entry pulled in
+#     only through sqlx's OPTIONAL `sqlx-mysql` driver. WalletLens uses Postgres exclusively
+#     (`sqlx` is enabled with the `postgres` feature only), so the MySQL driver — and its
+#     `rsa` dependency — is never built. `cargo tree -i rsa --all-features` resolves to
+#     nothing, confirming it is not in the actual build graph.
+#   * There is currently NO patched release of `rsa` upstream; the advisory lists no fixed
+#     version, so the finding cannot be resolved by upgrading.
+#
+# Re-evaluate and remove this entry if a fixed `rsa` is published, or if a MySQL driver
+# is ever enabled (at which point the vulnerability would become reachable).
+[advisories]
+ignore = ["RUSTSEC-2023-0071"]
