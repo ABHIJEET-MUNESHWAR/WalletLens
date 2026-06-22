@@ -1,0 +1,22 @@
+[package]
+name = "walletlens-resilience"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Abhijeet Ashok Muneshwar <openingknots@gmail.com>"]
+repository = "https://github.com/ABHIJEET-MUNESHWAR/WalletLens"
+description = "Resilience primitives for WalletLens: clock abstraction, timeout, retry with backoff, circuit breaker, and token-bucket rate limiting."
+
+[lib]
+name = "walletlens_resilience"
+path = "src/lib.rs"
+
+[dependencies]
+tokio = { workspace = true }
+futures = { workspace = true }
+chrono = { workspace = true }
+parking_lot = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

@@ -1,0 +1,93 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/walletlens-types",
+    "crates/walletlens-resilience",
+    "crates/walletlens-core",
+    "crates/walletlens-ai",
+    "crates/walletlens-infra",
+    "crates/walletlens-api",
+    "crates/walletlens-node",
+]
+exclude = ["target"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Abhijeet Ashok Muneshwar <openingknots@gmail.com>"]
+repository = "https://github.com/ABHIJEET-MUNESHWAR/WalletLens"
+description = "On-chain wallet intelligence for Solana: ingests transfer events, scores wallet behavior, detects smart money, assesses token health, and flags anomalies (wash trading, rug pulls) with a heuristic + optional LLM explainer, served over a CQRS GraphQL API."
+
+[workspace.dependencies]
+# --- async runtime ---
+tokio = { version = "1.38", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tokio-stream = "0.1"
+futures = "0.3"
+async-trait = "0.1"
+
+# --- serialization ---
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bs58 = "0.5"
+
+# --- errors ---
+thiserror = "1"
+anyhow = "1"
+
+# --- GraphQL + web ---
+axum = { version = "0.8", features = ["macros"] }
+async-graphql = { version = "7", features = ["chrono"] }
+async-graphql-axum = "7"
+tower = { version = "0.5", features = ["util", "timeout", "limit"] }
+tower-http = { version = "0.6", features = ["trace", "cors", "timeout"] }
+
+# --- database (optional, feature-gated) ---
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "macros"] }
+
+# --- AI / HTTP client (optional, feature-gated) ---
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# --- observability ---
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+metrics = "0.22"
+metrics-exporter-prometheus = "0.14"
+
+# --- config ---
+dotenvy = "0.15"
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# --- concurrency / parallelism ---
+rayon = "1.10"
+parking_lot = "0.12"
+dashmap = "6"
+
+# --- time ---
+chrono = { version = "0.4", features = ["serde"] }
+
+# --- testing / bench ---
+criterion = { version = "0.5" }
+proptest = "1.5"
+mockall = "0.12"
+
+# --- internal crates ---
+walletlens-types = { path = "crates/walletlens-types" }
+walletlens-resilience = { path = "crates/walletlens-resilience" }
+walletlens-core = { path = "crates/walletlens-core" }
+walletlens-ai = { path = "crates/walletlens-ai" }
+walletlens-infra = { path = "crates/walletlens-infra" }
+walletlens-api = { path = "crates/walletlens-api" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.bench]
+debug = true
+strip = false

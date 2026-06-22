@@ -1,0 +1,34 @@
+[package]
+name = "walletlens-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Generative-AI anomaly explainer for WalletLens: a deterministic heuristic explainer plus an optional LLM-backed explainer that degrades gracefully to heuristics on any failure."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+walletlens-types = { workspace = true }
+walletlens-resilience = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+
+# Optional LLM transport (feature `llm`): off by default so the default build
+# needs no network or API key.
+reqwest = { workspace = true, optional = true }
+
+[features]
+default = []
+llm = ["dep:reqwest"]
+
+[dev-dependencies]
+tokio = { workspace = true }
+chrono = { workspace = true }

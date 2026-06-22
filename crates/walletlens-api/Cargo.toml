@@ -1,0 +1,25 @@
+[package]
+name = "walletlens-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "The WalletLens GraphQL surface: wallet/token/anomaly intelligence queries, an ingest mutation, an AI-backed anomaly explanation query, and a live anomaly-alert subscription, decoupled from the domain by anti-corruption types."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+walletlens-types = { workspace = true }
+walletlens-core = { workspace = true }
+walletlens-ai = { workspace = true }
+async-graphql = { workspace = true }
+futures = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+walletlens-infra = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,29 @@
+[package]
+name = "walletlens-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "The WalletLens domain core: ports, pure scoring/anomaly analytics (rayon-parallel batch scoring), the intelligence event model, and the IntelligenceEngine that orchestrates ingest plus analysis."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+walletlens-types = { workspace = true }
+walletlens-resilience = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+parking_lot = { workspace = true }
+metrics = { workspace = true }
+futures = { workspace = true }
+chrono = { workspace = true }
+rayon = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+mockall = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "WalletLens",
+    "description": "AI-powered on-chain wallet & token intelligence for Solana. GraphQL over axum: ingest transfers, score wallets and token health on a rayon-parallel engine, detect anomalies (wash trading, rug pulls, sudden inflows), and explain them with a gracefully-degrading AI advisor. Set the `baseUrl` collection variable (default http://127.0.0.1:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" },
+    { "key": "wallet", "value": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi" },
+    { "key": "mint", "value": "EWn7dE93GeQJu72WEkEmC5MZpm5FhiJzkcJEf1xpRdWP" }
+  ],
+  "item": [
+    {
+      "name": "Mutations",
+      "item": [
+        {
+          "name": "ingestTransfers",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\":\"mutation Ingest($t: [TransferInput!]!) { ingestTransfers(transfers: $t) { kind subject } }\",\"variables\":{\"t\":[{\"signature\":\"demoSig1\",\"slot\":42,\"source\":\"{{wallet}}\",\"destination\":\"EWn7dE93GeQJu72WEkEmC5MZpm5FhiJzkcJEf1xpRdWP\",\"mint\":\"{{mint}}\",\"amount\":1500000}]}}"
+            },
+            "description": "Validate, store, recompute scores, and emit intelligence events for a batch of transfers."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Queries",
+      "item": [
+        {
+          "name": "apiVersion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": { "mode": "raw", "raw": "{\"query\":\"{ apiVersion }\"}" }
+          }
+        },
+        {
+          "name": "walletScore",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\":\"query Score($a: String!) { walletScore(address: $a) { wallet activityScore smartMoneyScore riskScore transfers counterparties classification } }\",\"variables\":{\"a\":\"{{wallet}}\"}}"
+            }
+          }
+        },
+        {
+          "name": "topSmartMoney",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\":\"query Top($n: Int!) { topSmartMoney(limit: $n) { wallet smartMoneyScore riskScore classification } }\",\"variables\":{\"n\":5}}"
+            }
+          }
+        },
+        {
+          "name": "tokenHealth",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\":\"query Health($m: String!) { tokenHealth(mint: $m) { mint holders totalVolume transfers topHolderShare healthScore flags } }\",\"variables\":{\"m\":\"{{mint}}\"}}"
+            }
+          }
+        },
+        {
+          "name": "anomalies",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": { "mode": "raw", "raw": "{\"query\":\"{ anomalies { kind severity subject detail } }\"}" }
+          }
+        },
+        {
+          "name": "intelligenceStats",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": { "mode": "raw", "raw": "{\"query\":\"{ intelligenceStats { transfers wallets mints } }\"}" }
+          }
+        },
+        {
+          "name": "explainAnomaly (AI advisor)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\":\"query Explain($s: String!) { explainAnomaly(subject: $s) { summary recommendedAction confidence } }\",\"variables\":{\"s\":\"{{mint}}\"}}"
+            },
+            "description": "Run the AI advisor on the most severe anomaly matching the subject. Falls back to a deterministic heuristic when no LLM is configured."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "anomalyAlerts (WebSocket)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/graphql/ws", "host": ["{{baseUrl}}"], "path": ["graphql", "ws"] },
+            "description": "GraphQL subscription over WebSocket (graphql-transport-ws). Connect to /graphql/ws and send: {\"type\":\"connection_init\"} then {\"id\":\"1\",\"type\":\"subscribe\",\"payload\":{\"query\":\"subscription { anomalyAlerts { kind subject } }\"}}. Postman supports this via a WebSocket request to the same path."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operational",
+      "item": [
+        {
+          "name": "health/live",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/health/live", "host": ["{{baseUrl}}"], "path": ["health", "live"] } }
+        },
+        {
+          "name": "health/ready",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/health/ready", "host": ["{{baseUrl}}"], "path": ["health", "ready"] } }
+        },
+        {
+          "name": "metrics (Prometheus)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] } }
+        }
+      ]
+    }
+  ]
+}

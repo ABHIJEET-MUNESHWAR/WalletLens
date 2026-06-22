@@ -1,0 +1,31 @@
+[package]
+name = "walletlens-infra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Adapters for WalletLens: an in-memory transfer store with secondary indexes, a tokio-broadcast event sink/stream, a deterministic transfer simulator embedding known anomaly patterns, and an optional partitioned Postgres store."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+default = []
+postgres = ["dep:sqlx"]
+
+[dependencies]
+walletlens-types = { workspace = true }
+walletlens-core = { workspace = true }
+async-trait = { workspace = true }
+parking_lot = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true, features = ["sync"] }
+tracing = { workspace = true }
+chrono = { workspace = true }
+sqlx = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

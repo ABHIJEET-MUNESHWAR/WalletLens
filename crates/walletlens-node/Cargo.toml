@@ -1,0 +1,54 @@
+[package]
+name = "walletlens-node"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Abhijeet Ashok Muneshwar <openingknots@gmail.com>"]
+repository = "https://github.com/ABHIJEET-MUNESHWAR/WalletLens"
+description = "Composition root for WalletLens: wires adapters into the intelligence engine, serves the GraphQL API over axum, and provides a CLI (serve / analyze) with an optional LLM-backed anomaly explainer."
+default-run = "walletlens-node"
+
+[lib]
+name = "walletlens_node"
+path = "src/lib.rs"
+
+[[bin]]
+name = "walletlens-node"
+path = "src/main.rs"
+
+[[bench]]
+name = "scoring_bench"
+harness = false
+
+[features]
+default = []
+llm = ["walletlens-ai/llm"]
+
+[dependencies]
+walletlens-types = { workspace = true }
+walletlens-core = { workspace = true }
+walletlens-infra = { workspace = true }
+walletlens-api = { workspace = true }
+walletlens-ai = { workspace = true }
+
+axum = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+tower-http = { workspace = true }
+
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+clap = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tower = { workspace = true }
+criterion = { workspace = true }
+chrono = { workspace = true }
