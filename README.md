@@ -2,6 +2,13 @@
 
 **AI-powered, real-time on-chain wallet & token intelligence for Solana.**
 
+[![CI](https://github.com/ABHIJEET-MUNESHWAR/WalletLens/actions/workflows/ci.yml/badge.svg)](https://github.com/ABHIJEET-MUNESHWAR/WalletLens/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/ABHIJEET-MUNESHWAR/WalletLens?style=flat)](https://github.com/ABHIJEET-MUNESHWAR/WalletLens/stargazers)
+[![Issues](https://img.shields.io/github/issues/ABHIJEET-MUNESHWAR/WalletLens)](https://github.com/ABHIJEET-MUNESHWAR/WalletLens/issues)
+[![Last commit](https://img.shields.io/github/last-commit/ABHIJEET-MUNESHWAR/WalletLens)](https://github.com/ABHIJEET-MUNESHWAR/WalletLens/commits)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/rust-1.89%2B-orange.svg)](https://www.rust-lang.org)
+
 WalletLens ingests token-transfer events, scores wallets and token health on a
 **`rayon`-parallel** analytics engine, flags anomalies (wash trading, rug pulls,
 sudden inflows), and explains the most severe ones in plain English through a
